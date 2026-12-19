@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>नवरात्री उत्सव - ९ दिवस ९ देवी रूपे शुभेच्छा कार्ड</title>
+  <style>
+    :root {
+      --primary-color: #ffd700;
+      --theme-glow: #ff0055;
+      --bg-dark: #0a0118;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 10px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .bg-glow {
+      position: fixed;
+      top: 20%;
+      left: 50%;
+      transform: translate(-50%, -20%);
+      width: 450px;
+      height: 450px;
+      background: radial-gradient(circle, var(--theme-glow) 0%, rgba(0,0,0,0) 70%);
+      filter: blur(100px);
+      z-index: 0;
+      opacity: 0.6;
+      transition: background 0.8s ease;
+      pointer-events: none;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 650px;
+      width: 100%;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      color: var(--primary-color);
+      text-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+      margin-bottom: 5px;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      color: #ffa500;
+      margin-bottom: 25px;
+    }
+
+    .day-selector {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+      gap: 10px;
+      margin-bottom: 25px;
+    }
+
+    .day-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      color: #fff;
+      padding: 10px 5px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 0.85rem;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(5px);
+    }
+
+    .day-btn:hover, .day-btn.active {
+      background: var(--primary-color);
+      color: #000;
+      border-color: #fff;
+      box-shadow: 0 0 15px var(--primary-color);
+      transform: translateY(-3px);
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 2px solid var(--primary-color);
+      border-radius: 24px;
+      padding: 25px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7), 0 0 20px rgba(255, 215, 0, 0.2);
+    }
+
+    /* मुख्य इमेज फ्रेम - फोटो सरळ आणि व्यवस्थित दिसण्यासाठी */
+    .image-container {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid var(--primary-color);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+      margin-bottom: 20px;
+      background: radial-gradient(circle, #2a083b 0%, #0e021a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .image-container img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain; /* फोटो ताणला जाणार नाही आणि कट होणार नाही */
+      padding: 8px;
+    }
+
+    .click-hint {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(0, 0, 0, 0.75);
+      color: var(--primary-color);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      border: 1px solid rgba(255, 215, 0, 0.4);
+      pointer-events: none;
+    }
+
+    .devi-title {
+      font-size: 1.8rem;
+      color: var(--primary-color);
+      margin-bottom: 8px;
+    }
+
+    .mantra {
+      font-style: italic;
+      color: #ff9933;
+      font-size: 0.95rem;
+      margin-bottom: 15px;
+      padding: 0 10px;
+      line-height: 1.5;
+    }
+
+    .greeting-text {
+      background: rgba(0, 0, 0, 0.4);
+      padding: 15px;
+      border-radius: 12px;
+      border-left: 4px solid var(--primary-color);
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: #eaeaea;
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .sender-box {
+      margin-top: 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sender-box input {
+      width: 100%;
+      max-width: 300px;
+      padding: 10px 15px;
+      border-radius: 8px;
+      border: 1px solid var(--primary-color);
+      background: rgba(0, 0, 0, 0.6);
+      color: #fff;
+      outline: none;
+      font-size: 1rem;
+      text-align: center;
+    }
+
+    .sender-name {
+      font-size: 1.2rem;
+      color: var(--primary-color);
+      font-weight: bold;
+    }
+
+    .action-btn-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      padding: 10px 18px;
+      border-radius: 20px;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+
+    .btn-whatsapp { background-color: #25D366; color: #fff; }
+    .btn-copy { background-color: #ff9933; color: #fff; }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 1.6rem; }
+      .image-container { height: 280px; }
+      .day-selector { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-glow" id="glow"></div>
+
+  <div class="container">
+    <h1>🚩 नवरात्री उत्सव शुभेच्छा कार्ड 🚩</h1>
+    <div class="subtitle">९ दिवस, ९ देवी रूपे आणि विशेष शुभेच्छा</div>
+
+    <!-- Buttons Grid -->
+    <div class="day-selector">
+      <button class="day-btn active" onclick="showDay(1)">१. शैलपुत्री</button>
+      <button class="day-btn" onclick="showDay(2)">२. ब्रह्मचारिणी</button>
+      <button class="day-btn" onclick="showDay(3)">३. चंद्रघंटा</button>
+      <button class="day-btn" onclick="showDay(4)">४. कूष्मांडा</button>
+      <button class="day-btn" onclick="showDay(5)">५. स्कंदमाता</button>
+      <button class="day-btn" onclick="showDay(6)">६. कात्यायनी</button>
+      <button class="day-btn" onclick="showDay(7)">७. कालरात्री</button>
+      <button class="day-btn" onclick="showDay(8)">८. महागौरी</button>
+      <button class="day-btn" onclick="showDay(9)">९. सिद्धिदात्री</button>
+    </div>
+
+    <!-- Card -->
+    <div class="card">
+      <div class="image-container" onclick="nextDeviOnImageClick()">
+        <img id="devi-img" src="" alt="देवी रूप">
+        <span class="click-hint">👆 फोटोवर क्लिक करून पुढील देवी पाहा</span>
+      </div>
+
+      <h2 class="devi-title" id="devi-name">मां शैलपुत्री</h2>
+      <div class="mantra" id="devi-mantra"></div>
+      
+      <div class="greeting-text" id="devi-greeting"></div>
+
+      <div class="sender-box">
+        <input type="text" id="nameInput" placeholder="तुमचे नाव येथे टाका..." oninput="updateName()">
+        <div class="sender-name" id="displaySender">शुभच्छुक: तुमचे नाव</div>
+      </div>
+
+      <div class="action-btn-group">
+        <button class="action-btn btn-whatsapp" onclick="shareOnWhatsApp()">📲 WhatsApp वर शेअर करा</button>
+        <button class="action-btn btn-copy" onclick="copyGreeting()">📋 संदेश कॉपी करा</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* तुमच्या दिलेल्या लिंक्स आणि माहिती */
+    const navratriData = {
+      1: { 
+        name: "मां शैलपुत्री", 
+        mantra: "वंदे वांछितलाभाय चंद्रार्धकृतशेखराम्। वृषारूढां शूलधरां शैलपुत्रीं यशस्विनीम्॥", 
+        greeting: "नवरात्रीच्या पहिल्या दिवशी मां शैलपुत्री तुमच्या आयुष्यात धैर्य आणि समृद्धी देवो. पहिल्या दिवसाच्या हार्दिक शुभेच्छा!", 
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRshYC5q5iO2kknZqmWnqJPC66zttpS9MEY0o9_fwWkWA&s=10", 
+        glow: "#ffcc00" 
+      },
+      2: { 
+        name: "मां ब्रह्मचारिणी", 
+        mantra: "दधाना करपद्माभ्यामक्षमालाकमण्डलू। देवी प्रसीदतु मयि ब्रह्मचारिण्यूनुत्तमा॥", 
+        greeting: "दुसऱ्या दिवशी मां ब्रह्मचारिणी तुम्हाला तप, त्याग आणि साधना करण्याची शक्ती देवो. शुभ नवरात्री!", 
+        img: "https://i.pinimg.com/736x/b9/95/25/b9952524108afba83d5e0c0ae70c2d4c.jpg", 
+        glow: "#00ff88" 
+      },
+      3: { 
+        name: "मां चंद्रघंटा", 
+        mantra: "पिण्डजप्रवरारूढा चण्डकोपास्त्रकैर्युता। प्रसादं तनुते मह्यं चंद्रघंटेति विश्रुता॥", 
+        greeting: "तिसऱ्या दिवशी मां चंद्रघंटा तुमच्या आयुष्यातील सर्व संकटे आणि दुःख दूर करो. हार्दिक शुभेच्छा!", 
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSNAKSlb3Zl3tssjo009H_qQix9NdmcoNMlNiGfBDJBQ&s=10", 
+        glow: "#ffaa00" 
+      },
+      4: { 
+        name: "मां कूष्मांडा", 
+        mantra: "सुरासम्पूर्णकलशं रुधिराप्लुतमेव च। दधाना हस्तपद्माभ्यां कूष्माण्डा शुभदास्तु मे॥", 
+        greeting: "चौथ्या दिवशी मां कूष्मांडा तुमच्या आयुष्यात आनंद, तेज आणि प्रसन्नता भरो. शुभ नवरात्री!", 
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREQFWrgFBluMQWYUldhdyzj3PAIxatCd-6Pme2Js-foA&s=10", 
+        glow: "#ff5500" 
+      },
+      5: { 
+        name: "मां स्कंदमाता", 
+        mantra: "सिंहासनगता नित्यं पद्माश्रितकरद्वया। शुभदास्तु सदा देवी स्कन्दमाता यशस्विनी॥", 
+        greeting: "पाचव्या दिवशी मां स्कंदमाता तुमच्या परिवाराला आशीर्वाद, प्रेम आणि वात्सल्य देवो!", 
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmlOo4ierG3mUr-rLvlzS14hlLROh2KVK7WzZqDdsq5Q&s=10", 
+        glow: "#ffffff" 
+      },
+      6: { 
+        name: "मां कात्यायनी", 
+        mantra: "चन्द्रहासोज्वलकरा शार्दूलवरवाहना। कात्यायनी शुभं दद्याद्देवी दानवघातिनी॥", 
+        greeting: "सहाव्या दिवशी मां कात्यायनी तुमच्या आयुष्यातील सर्व अडथळे दूर करून विजय देवो. जय माता दी!", 
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTC5BQTXhUZ5Jx9sMGegu5DqZSP1nwmylZUG8u6WQoqfg&s=10", 
+        glow: "#ff0044" 
+      },
+      7: { 
+        name: "मां कालरात्री", 
+        mantra: "एकवेणी जपाकर्णपूरा नग्ना खरास्थिता। लम्बोष्ठी कर्णिकाकर्णी तैलाभ्यक्तशरीरिणी॥", 
+        greeting: "सातव्या दिवशी मां कालरात्री सर्व नकारात्मक ऊर्जा नष्ट करो आणि भयमुक्ती देवो!", 
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRbEwrWduQExZWBqiS3IRw3NcrgT9rYqYsu1s-VUd9Qbw&s=10", 
+        glow: "#0066ff" 
+      },
+      8: { 
+        name: "मां महागौरी", 
+        mantra: "श्वेते वृषे समारूढा श्वेताम्बरधरा शुचिः। महागौरी शुभं दद्यान्महादेवप्रमोददा॥", 
+        greeting: "महाअष्टमीच्या हार्दिक शुभेच्छा! मां महागौरी तुमच्या आयुष्यात पवित्रता आणि शांती आणो.", 
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcScKd6p-edR5wJsxL8bX1ByTxJaOA6puy7TvHjuAFBjaQ&s=10", 
+        glow: "#ff00bb" 
+      },
+      9: { 
+        name: "मां सिद्धिदात्री", 
+        mantra: "सिद्धगन्धर्वयक्षाद्यैरसुरैरमरैरपि। सेव्यमाना सदा भूयात् सिद्धिदा सिद्धिदायिनी॥", 
+        greeting: "महानवमीच्या हार्दिक शुभेच्छा! मां सिद्धिदात्री तुम्हाला सर्व प्रकारच्या सिद्धी, अध्यात्मिक ज्ञान आणि यश देवो!", 
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNlATZR_UvytSUYS7eewGAd2l3ARbqJMTELPHvVTInLw&s=10", 
+        glow: "#9900ff" 
+      }
+    };
+
+    let currentDay = 1;
+
+    function showDay(dayNumber) {
+      currentDay = dayNumber;
+      const buttons = document.querySelectorAll('.day-btn');
+      buttons.forEach((btn, index) => {
+        btn.classList.toggle('active', index + 1 === dayNumber);
+      });
+
+      const data = navratriData[dayNumber];
+      const imgElement = document.getElementById('devi-img');
+      
+      document.getElementById('devi-name').innerText = data.name;
+      document.getElementById('devi-mantra').innerText = data.mantra;
+      document.getElementById('devi-greeting').innerText = data.greeting;
+
+      imgElement.src = data.img;
+      imgElement.alt = data.name;
+      
+      document.getElementById('glow').style.background = `radial-gradient(circle, ${data.glow} 0%, rgba(0,0,0,0) 70%)`;
+    }
+
+    function nextDeviOnImageClick() {
+      let nextDay = currentDay + 1;
+      if (nextDay > 9) nextDay = 1;
+      showDay(nextDay);
+    }
+
+    function updateName() {
+      const val = document.getElementById('nameInput').value.trim();
+      document.getElementById('displaySender').innerText = val ? "शुभेच्छुक: " + val : "शुभच्छुक: तुमचे नाव";
+    }
+
+    function getFormattedMessage() {
+      const data = navratriData[currentDay];
+      const sender = document.getElementById('nameInput').value.trim();
+      const senderText = sender ? `\n\n*शुभेच्छुक:* ${sender}` : '';
+      return `🚩 *${data.name} नवरात्री शुभेच्छा* 🚩\n\n✨ *मंत्र:* ${data.mantra}\n\n🌸 ${data.greeting}${senderText}`;
+    }
+
+    function shareOnWhatsApp() {
+      const message = encodeURIComponent(getFormattedMessage());
+      window.open(`https://api.whatsapp.com/send?text=${message}`, '_blank');
+    }
+
+    function copyGreeting() {
+      const message = getFormattedMessage();
+      navigator.clipboard.writeText(message).then(() => {
+        alert("शुभेच्छा संदेश कॉपी झाला आहे!");
+      });
+    }
+
+    window.onload = function() {
+      showDay(1);
+    };
+  </script>
+</body>
+</html>
